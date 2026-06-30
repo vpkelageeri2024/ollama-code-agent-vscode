@@ -1,0 +1,184 @@
+{
+  "name": "ollama-code-agent",
+  "displayName": "Ollama Code Agent",
+  "description": "A powerful AI coding agent for VS Code powered by Ollama local LLMs. Get code generation, explanations, debugging, refactoring, and chat — all running privately on your machine.",
+  "version": "0.1.0",
+  "publisher": "vpkelageeri2024",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "ollama",
+    "ai",
+    "code",
+    "agent",
+    "local",
+    "llm",
+    "copilot",
+    "coding assistant"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vpkelageeri2024/ollama-code-agent-vscode"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "ollamaAgent.openChat",
+        "title": "Ollama: Open Chat Panel",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "ollamaAgent.explainCode",
+        "title": "Ollama: Explain Selected Code"
+      },
+      {
+        "command": "ollamaAgent.generateCode",
+        "title": "Ollama: Generate Code from Comment"
+      },
+      {
+        "command": "ollamaAgent.refactorCode",
+        "title": "Ollama: Refactor Selected Code"
+      },
+      {
+        "command": "ollamaAgent.findBugs",
+        "title": "Ollama: Find Bugs in Selected Code"
+      },
+      {
+        "command": "ollamaAgent.writeTests",
+        "title": "Ollama: Write Tests for Selected Code"
+      },
+      {
+        "command": "ollamaAgent.addDocstring",
+        "title": "Ollama: Add Documentation to Selected Code"
+      },
+      {
+        "command": "ollamaAgent.inlineComplete",
+        "title": "Ollama: Inline Code Completion"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ollamaAgent.explainCode",
+          "when": "editorHasSelection",
+          "group": "ollama@1"
+        },
+        {
+          "command": "ollamaAgent.refactorCode",
+          "when": "editorHasSelection",
+          "group": "ollama@2"
+        },
+        {
+          "command": "ollamaAgent.findBugs",
+          "when": "editorHasSelection",
+          "group": "ollama@3"
+        },
+        {
+          "command": "ollamaAgent.writeTests",
+          "when": "editorHasSelection",
+          "group": "ollama@4"
+        },
+        {
+          "command": "ollamaAgent.addDocstring",
+          "when": "editorHasSelection",
+          "group": "ollama@5"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ollama-agent",
+          "title": "Ollama Code Agent",
+          "icon": "$(hubot)"
+        }
+      ]
+    },
+    "views": {
+      "ollama-agent": [
+        {
+          "type": "webview",
+          "id": "ollamaAgent.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Ollama Code Agent",
+      "properties": {
+        "ollamaAgent.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama server URL"
+        },
+        "ollamaAgent.model": {
+          "type": "string",
+          "default": "codellama",
+          "description": "Default Ollama model to use (e.g., codellama, deepseek-coder, qwen2.5-coder, llama3)"
+        },
+        "ollamaAgent.maxTokens": {
+          "type": "number",
+          "default": 4096,
+          "description": "Maximum tokens for LLM response"
+        },
+        "ollamaAgent.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "description": "Temperature for LLM responses (0.0 = deterministic, 1.0 = creative)"
+        },
+        "ollamaAgent.streamResponses": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stream LLM responses token-by-token for real-time output"
+        },
+        "ollamaAgent.contextLines": {
+          "type": "number",
+          "default": 50,
+          "description": "Number of surrounding context lines to send with code selections"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "ollamaAgent.openChat",
+        "key": "ctrl+shift+o",
+        "mac": "cmd+shift+o"
+      },
+      {
+        "command": "ollamaAgent.inlineComplete",
+        "key": "ctrl+shift+.",
+        "mac": "cmd+shift+."
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "npx vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  }
+}
